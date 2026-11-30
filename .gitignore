@@ -1,0 +1,14 @@
+node_modules/
+.expo/
+android/
+ios/
+dist/
+.env
+.env.*
+!.env.example
+*.apk
+*.jks
+*.keystore
+*.log
+residents.json
+batch_results.json
