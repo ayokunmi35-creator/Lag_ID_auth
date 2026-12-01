@@ -116,3 +116,6 @@ SecureStore keeps the profile, token, device code and two keys, bound to the con
 ## 7. Security and test expectations
 
 The native OS prompt gates local UI actions; the HMAC establishes possession of a provisioned key, not remote attestation of the OS prompt. SecureStore encrypts at rest, but keys are accessible to JS while unlocked. Production would require a reviewed protocol and hardware-backed auth-bound keys. Keep server credentials and resident data out of Git. Only authorised synthetic sandbox records are allowed. Test valid/invalid/expired sign-in codes, replay, revoked tokens, malformed QR references, changed metadata, denial, nonce expiry, device mismatch, offline response expiry and screen-lock cancellation. Do not enable real-world authentication or data sharing with this prototype.
+
+## Demo onboarding extension
+Requires the relying-party backend handoff with activation-gated signup. POST /api/auth/signup/start accepts lag_id and demo_code (64 lowercase hex); POST /api/auth/signup/complete accepts lag_id, signup_token, username, password. Password sign-in accepts username and password. The face scan is simulated and collects no biometric data. Backend port 9090.

@@ -1,16 +1,16 @@
 # LagID Auth
 
-Android mobile frontend for the Lagos identity authentication and consent prototype. React Native, Expo SDK 54 and TypeScript. A working backend is required to access the app: no local sample accounts, mock API responses, standalone mode, onboarding or face scanning. No server or third-party website is included.
+Android mobile frontend for the Lagos identity authentication and consent prototype. React Native, Expo SDK 54 and TypeScript. A working backend is required to access the app: no local sample accounts, mock API responses or standalone mode. Demo onboarding uses an operator activation code and a simulated face scan. No server or third-party website is included.
 
 ## Features
 
-- Existing account sign-in with a backend-issued one-time code and native Android screen-lock confirmation.
+- Existing account sign-in with a username/password or backend-issued one-time code and native Android screen-lock confirmation.
 - Dashboard and digital identity using the backend-returned profile.
 - Camera QR scanning and screenshot import, request review, approval/denial and local authorisation receipts.
 - Offline challenge-response after backend provisioning; the phone generates codes without a network call, while the server verifies them.
 - Encrypted local credentials/profile, activity history, device lock and sign-out.
 
-The temporary sign-in flow is for existing operator-provisioned accounts only; onboarding will be added separately. It is not a production identity-proofing system.
+Use a provisioned one-time sign-in code, username/password, or the patched backend's activation-gated two-stage signup. It is not a production identity-proofing system.
 
 ## Setup (Windows, Android)
 
@@ -21,22 +21,22 @@ npm install
 Copy-Item .env.example .env
 ```
 
-Start your backend on port 8080. Follow [BACKEND-CONTRACT.md](BACKEND-CONTRACT.md) for the required API and request/response types. For a physical Android phone connected via USB, enable USB debugging, approve the laptop and run:
+Start your backend on port 9090. Follow [BACKEND-CONTRACT.md](BACKEND-CONTRACT.md) for the required API and request/response types. For a physical Android phone connected via USB, enable USB debugging, approve the laptop and run:
 
 ```powershell
 adb devices
-adb reverse tcp:8080 tcp:8080
+adb reverse tcp:9090 tcp:9090
 npm run android
 ```
 
 `.env` for local loopback:
 
 ```env
-EXPO_PUBLIC_API_URL=http://127.0.0.1:8080
+EXPO_PUBLIC_API_URL=http://127.0.0.1:9090
 LAGID_AUTH_LOCAL_HTTP=1
 ```
 
-For the Android emulator use `http://10.0.2.2:8080`. For HTTPS use your API origin and set `LAGID_AUTH_LOCAL_HTTP=0`. Use a custom native build for cleartext loopback and custom URI scheme; rebuild after changing native config. Use only authorised synthetic sandbox data over loopback. Restart Metro with `npx expo start --clear` after public environment changes. Never put API keys or account secrets in Expo public environment variables.
+For the Android emulator use `http://10.0.2.2:9090`. For HTTPS use your API origin and set `LAGID_AUTH_LOCAL_HTTP=0`. Use a custom native build for cleartext loopback and custom URI scheme; rebuild after changing native config. Use only authorised synthetic sandbox data over loopback. Restart Metro with `npx expo start --clear` after public environment changes. Never put API keys or account secrets in Expo public environment variables.
 
 Without a backend, the app can display the sign-in screen but cannot create a session or enter the dashboard. There is no bypass. Existing backend-issued cached sessions may unlock and generate offline responses; online operations still require the backend. Clear local session if the server state has been lost.
 
