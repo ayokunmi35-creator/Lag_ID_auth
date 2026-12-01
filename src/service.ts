@@ -1,7 +1,8 @@
 import * as Crypto from 'expo-crypto';
 import {allowedFields,ascii,fromHex,hex,hmac,offlineResponse,parseRequest} from './protocol';
 import type {Profile,Session,Request} from './model';
-export const BASE=(process.env.EXPO_PUBLIC_API_URL||'').replace(/\/$/,'');
+export let BASE=(process.env.EXPO_PUBLIC_API_URL||'').replace(/\/$/,'');
+export function setBackendOrigin(value:string){const v=value.trim().replace(/\/$/,'');const u=new URL(v);if(u.protocol!=='https:'||u.origin!==v||u.username||u.password)throw new Error('Enter an exact HTTPS backend origin, without a path.');BASE=v;return v;}
 const host=process.env.EXPO_PUBLIC_AUTH_HOST;
 export const scanId=(v:string)=>parseRequest(v,host);
 const digest=async (bytes:Uint8Array)=>new Uint8Array(await Crypto.digest(Crypto.CryptoDigestAlgorithm.SHA256,new Uint8Array(bytes)));

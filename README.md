@@ -62,3 +62,7 @@ npx expo export --platform android
 ```
 
 CI runs the same checks; it does not deploy. Protocol unit tests and source syntax checks are performed at handoff. A complete dependency install, full app typecheck, native build, physical-device test and backend integration test remain to be completed. No APK is included. The UI is a prototype, not an official identity credential or production authentication system. Native screen-lock success is not remotely attested; see the backend contract for limitations.
+
+## Standalone Android test APK
+
+The `Build Android APK` GitHub Actions workflow runs on mobile source changes and can also be started manually. Open its successful run and download `LagID-Auth-Android-APK` from Artifacts, extract the zip and install `app-release.apk` on Android 11+. This is a test-signed release-mode build, not a Play Store release. On sign-in tap Backend address, enter the exact trusted Render HTTPS origin and save it. The runtime address is stored in SecureStore; it can be changed only with no saved session. Set a device screen lock, then use an operator-issued code. There is no standalone authentication mode. Never enter a sign-in code into an unfamiliar server.
