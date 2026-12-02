@@ -21,7 +21,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - run: npx expo prebuild --platform android --no-install
+      - run: npx expo prebuild --platform android --clean --no-install
+      - name: Validate and repair Expo Android publication metadata
+        run: node scripts/repair-android-autolinking.cjs
       - uses: gradle/actions/setup-gradle@v4
         with:
           cache-read-only: false
