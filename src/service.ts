@@ -1,7 +1,7 @@
 import * as Crypto from 'expo-crypto';
 import {allowedFields,ascii,fromHex,hex,hmac,offlineResponse,parseRequest} from './protocol';
 import type {Profile,Session,Request} from './model';
-export const BASE=(process.env.EXPO_PUBLIC_API_URL||'').replace(/\/$/,'');
+export const BASE=(process.env.EXPO_PUBLIC_API_URL||'https://lagpass-api-staging.up.railway.app').replace(/\/$/,'');
 const host=process.env.EXPO_PUBLIC_AUTH_HOST;
 export const scanId=(v:string)=>parseRequest(v,host);
 const digest=async (bytes:Uint8Array)=>new Uint8Array(await Crypto.digest(Crypto.CryptoDigestAlgorithm.SHA256,new Uint8Array(bytes)));
