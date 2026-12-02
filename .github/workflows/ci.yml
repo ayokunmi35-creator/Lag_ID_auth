@@ -15,6 +15,7 @@ jobs:
           node-version: '22'
       - run: npm test
       - run: npm install --no-audit --no-fund
+      - run: npm run verify:native-deps
       - run: npm run typecheck
       - run: npx expo export --platform android
       - uses: actions/setup-java@v4
